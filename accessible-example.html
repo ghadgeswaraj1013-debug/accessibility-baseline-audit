@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible feedback form demo</title>
+  <style>
+    :focus-visible { outline: 3px solid #1457b8; outline-offset: 3px; }
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; color: #202124; }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { position: static; display: inline-block; padding: .5rem; background: #fff; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, textarea, button { font: inherit; max-width: 100%; padding: .55rem; }
+    button { margin-top: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <h1>Feedback form</h1>
+    <p>A simple example of accessible page structure and form labels.</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Share your feedback</h2>
+      <form>
+        <label for="full-name">Full name</label>
+        <input id="full-name" name="full-name" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+
+        <button type="submit">Submit feedback</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Accessibility demo project.</p>
+  </footer>
+</body>
+</html>
